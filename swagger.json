@@ -1,0 +1,113 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "API MultiDB - Facul",
+    "version": "1.0.0",
+    "description": "API com Autenticação JWT, persistência em banco relacional (PostgreSQL) e NoSQL (MongoDB)."
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  },
+  "paths": {
+    "/api/login": {
+      "post": {
+        "summary": "Autentica usuário e retorna JWT",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": { "type": "string", "example": "teste@teste.com" },
+                  "senha": { "type": "string", "example": "123" }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "Sucesso" } }
+      }
+    },
+    "/api/carros": {
+      "get": {
+        "summary": "Lista os carros (Protegido)",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "Lista de carros" } }
+      },
+      "post": {
+        "summary": "Cadastra um carro (Protegido)",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "modelo": { "type": "string" },
+                  "ano": { "type": "integer" }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "201": { "description": "Criado com sucesso" } }
+      }
+    },
+    "/api/motos": {
+      "get": {
+        "summary": "Lista as motos (Protegido)",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "Lista de motos" } }
+      },
+      "post": {
+        "summary": "Cadastra uma moto (Protegido)",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "modelo": { "type": "string" },
+                  "cilindradas": { "type": "integer" }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "201": { "description": "Criado com sucesso" } }
+      }
+    },
+    "/api/roupas": {
+      "get": {
+        "summary": "Lista as marcas de roupa (Protegido)",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "Lista de marcas" } }
+      },
+      "post": {
+        "summary": "Cadastra uma marca de roupa (Protegido)",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "nome": { "type": "string" },
+                  "pais": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "201": { "description": "Criado com sucesso" } }
+      }
+    }
+  }
+}

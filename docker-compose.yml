@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  api:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - JWT_SECRET=super_secret_key_owasp_123
+      - MONGO_URI=mongodb://mongo:27017/catalogo_db
+      - PG_URI=postgres://postgres:admin@postgres:5432/usuarios_db
+    depends_on:
+      - postgres
+      - mongo
+    networks:
+      - api-network
+
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: usuarios_db
+    ports:
+      - "5432:5432"
+    networks:
+      - api-network
+
+  mongo:
+    image: mongo:6.0
+    ports:
+      - "27018:27018"
+    networks:
+      - api-network
+
+networks:
+  api-network:
+    driver: bridge
